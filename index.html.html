@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>معرض أعمالي - كمال</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+    
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      background: #f0f4f8;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    /* رأس الصفحة */
+    header {
+      background: linear-gradient(90deg, #0066ff, #00ccff);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    /* شعار النص */
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: default;
+    }
+
+    /* قائمة التنقل */
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.3s ease;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background: rgba(255 255 255 / 0.2);
+      color: #e0f7ff;
+    }
+
+    /* المقدمة مع الصورة */
+    .intro {
+      max-width: 900px;
+      margin: 80px auto 60px;
+      padding: 0 15px;
+      text-align: center;
+      font-size: 1.25rem;
+      color: #444;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .intro img {
+      width: 250px;
+      border-radius: 50%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      object-fit: cover;
+      height: 250px;
+    }
+
+    /* معرض الأعمال */
+    .portfolio {
+      max-width: 1100px;
+      margin: 0 auto 80px;
+      padding: 0 15px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.18);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .card-content {
+      padding: 30px 25px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* تكبير مشروع 1 */
+    .card.large {
+      grid-column: span 2;
+      padding: 40px 35px;
+    }
+
+    .card.large img {
+      height: 320px;
+    }
+
+    .card.large h3 {
+      font-size: 2.5rem;
+      color: #004c99;
+      margin-bottom: 20px;
+    }
+
+    .card.large p {
+      font-size: 1.3rem;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .card-content h3 {
+      margin: 0 0 12px;
+      font-size: 1.4rem;
+      color: #007acc;
+    }
+
+    .card-content p {
+      flex-grow: 1;
+      font-size: 1rem;
+      color: #555;
+    }
+
+    /* أزرار التواصل */
+    #contact {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .contact-btns {
+      display: inline-flex;
+      gap: 25px;
+      justify-content: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-btns a {
+      background: #007acc;
+      color: white;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 14px 28px;
+      border-radius: 40px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(0,122,204,0.5);
+      transition: background 0.3s ease;
+    }
+
+    /* ألوان الأيقونات */
+    .contact-btns a.whatsapp {
+      background: #25d366;
+      box-shadow: 0 4px 12px rgba(37,211,102,0.6);
+    }
+    .contact-btns a.whatsapp:hover {
+      background: #1ebe57;
+      box-shadow: 0 6px 20px rgba(30,190,87,0.7);
+    }
+
+    .contact-btns a.instagram {
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      box-shadow: 0 4px 12px rgba(188,24,136,0.6);
+    }
+    .contact-btns a.instagram:hover {
+      background: linear-gradient(45deg, #cc2366, #bc1888, #f09433, #e6683c, #dc2743);
+      box-shadow: 0 6px 20px rgba(188,24,136,0.7);
+    }
+
+    /* أيقونات */
+    .contact-btns a i {
+      font-size: 1.8rem;
+    }
+
+    footer {
+      background: #222;
+      color: #ccc;
+      text-align: center;
+      padding: 20px 15px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 1024px) {
+      .card.large {
+        grid-column: span 1;
+      }
+      .card.large img {
+        height: 240px;
+      }
+      .card.large h3 {
+        font-size: 2rem;
+      }
+      .card.large p {
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 15px;
+      }
+      nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .contact-btns {
+        gap: 15px;
+      }
+      .intro {
+        margin: 50px auto 40px;
+      }
+      .intro img {
+        width: 180px;
+        height: 180px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      header {
+        padding: 15px 10px;
+      }
+      .logo {
+        font-size: 1.5rem;
+      }
+      nav ul li a {
+        font-size: 1rem;
+      }
+      .intro {
+        font-size: 1.1rem;
+      }
+      .card img {
+        height: 160px;
+      }
+      .card.large img {
+        height: 180px;
+      }
+      .card.large h3 {
+        font-size: 1.6rem;
+      }
+      .card.large p {
+        font-size: 1rem;
+      }
+      .contact-btns a {
+        font-size: 1rem;
+        padding: 12px 22px;
+      }
+      .contact-btns a i {
+        font-size: 1.4rem;
+      }
+      .intro img {
+        width: 140px;
+        height: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">كمال</div>
+  <nav>
+    <ul>
+      <li><a href="#" class="active">الرئيسية</a></li>
+      <li><a href="#portfolio">أعمالي</a></li>
+      <li><a href="#contact">تواصل</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="intro">
+  <img src=C:\Users\kaml\Desktop\html and css\ؤخحغ\مجلد جديد.jpg" alt="صورة كمال الشخصية" />
+  <div>
+    مرحبًا! أنا كمال، مطور ويب محترف. إليك بعض المشاريع التي قمت بتنفيذها باحترافية عالية وإبداع.
+  </div>
+</section>
+
+<section id="portfolio" class="portfolio">
+  <div class="card large">
+    <img src="https://via.placeholder.com/800x320?text=مشروع+1+-+تصميم+موقع+الكتروني+ضخم" alt="مشروع 1" />
+    <div class="card-content">
+      <h3>مشروع 1: تصميم موقع إلكتروني ضخم ومتقدم</h3>
+      <p>
+        هذا المشروع يمثل تصميم موقع إلكتروني حديث ومتطور جداً، متجاوب بشكل كامل مع جميع الأجهزة،
+        مزود بتجربة مستخدم سلسة وواجهات جذابة. تم استخدام أحدث تقنيات الويب مثل HTML5, CSS3, JavaScript
+        بالإضافة إلى تحسين الأداء وسرعة التحميل. الموقع يحتوي على نظام إدارة محتوى مخصص،
+        وأدوات تفاعلية متقدمة تضمن تواصل فعّال مع المستخدمين.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/400x200?text=مشروع+2" alt="مشروع 2" />
+    <div class="card-content">
+      <h3>مشروع 2: تطبيق جوال</h3>
+      <p>تطبيق جوال مبتكر يسهل على المستخدمين إدارة مهامهم اليومية بكفاءة وسهولة.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/400x200?text=مشروع+3" alt="مشروع 3" />
+    <div class="card-content">
+      <h3>مشروع 3: حملة تسويقية رقمية</h3>
+      <p>تنفيذ حملة تسويقية ناجحة على وسائل التواصل الاجتماعي زادت من تفاعل العملاء بنسبة 40%.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 style="text-align:center; font-size:2rem; color:#007acc; margin-bottom:20px;">تواصل معي</h2>
+  <div class="contact-btns">
+    <a href="https://wa.me/775589894" target="_blank" rel="noopener" title="واتساب" class="whatsapp">
+      <i class="fab fa-whatsapp"></i> 775589894
+    </a>
+    <a href="https://instagram.com/krx" target="_blank" rel="noopener" title="إنستجرام" class="instagram">
+      <i class="fab fa-instagram"></i> krx
+    </a>
+  </div>
+</section>
+
+<footer>
+  جميع الحقوق محفوظة © 2025 | تصميم وتنفيذ كمال
+</footer>
+
+</body>
+<body>
+  <label for="password">password</label>
+  <input type="password " readonly title="مثال:152#447">
+  <input type="submit" name="" id="">
+</body>
+<form action="screppt.php" method="post">
+  <input type="text" name="name" id="">
+  <input type="submit" name="" id="">
+</form>
+<body>
+  <input type="color" name="color" id="">
+</body>
+</html>
